@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Posts</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <h1>Posts</h1>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="new">New Post</a>
+    </div>
+    <h1>Latest Posts in the website</h1>
+
+    <div id="container">
+        {% for row in posts|batch(3) %}
+            <div class="blog-row">
+                {% for post in row %}
+                    <div class="box">
+                        {% if post %}
+                            <h3>{{ post.title }}</h3>
+                            <p>{{ post.body }}</p>
+                            <small>{{ post.created_at.strftime('%Y-%m-%d') }}</small>
+                            <a href="{{ url_for('post_by_id', id=post.id) }}" class="read-more">Read More</a>
+                           <form action="{{ url_for('delete', id=post.id) }}" method="POST">
+                                <button type="submit" class="delete-btn">Delete</button>
+                           </form>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

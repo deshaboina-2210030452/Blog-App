@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Post</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="nav">Home</a>
+        <a href="new" class="nav">New Post</a>
+    </div>
+    <div class="form">
+        <form action="/new" method="post">
+            <label for="title">Title</label>
+            <input name="title" type="text" id="title" required/>
+            <label for="blog">Blog</label>
+            <textarea name="blog" id="blog" rows="5" required></textarea>
+            <label for="created_at">Date</label>
+            <input id="created_at" type="date" name="created_at"/>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
